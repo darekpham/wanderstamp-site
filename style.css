@@ -156,6 +156,11 @@ a:hover { color: var(--sunset-text); }
 .play-soon svg { flex: none; }
 .play-soon small { display: block; font-size: 0.72rem; letter-spacing: 0.05em; opacity: 0.75; text-transform: uppercase; }
 .play-soon strong { font: 800 1.12rem/1.1 'Nunito', sans-serif; }
+/* The Google Play button is a link (pre-registration, then the store page) */
+a.play-soon { text-decoration: none; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+a.play-soon:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #000; }
+a.play-soon:active { transform: translateY(2px); box-shadow: 0 2px 0 #000; }
+a.play-soon:focus-visible { outline: 3px solid var(--teal, #4FA9B0); outline-offset: 3px; }
 /* Not out yet (the App Store): greyed out */
 .play-soon.is-soon { opacity: 0.45; filter: grayscale(1); box-shadow: none; cursor: default; }
 
