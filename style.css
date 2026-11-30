@@ -513,6 +513,16 @@ footer .wrap {
 }
 footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
 footer a { color: var(--ink60); }
+/* Social links: the brands' glyphs in one colour, as round tap targets */
+footer .social { gap: 6px; }
+footer .social a {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border-radius: 50%;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+footer .social a:hover { color: var(--ink); background: rgba(46, 43, 41, 0.07); }
+footer .social a:focus-visible { outline: 3px solid var(--teal, #4FA9B0); outline-offset: 2px; }
+footer .social svg { fill: currentColor; }
 
 /* ---------- Scroll reveal (only when scripts run and motion is welcome) ---------- */
 
