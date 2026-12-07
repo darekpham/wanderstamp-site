@@ -572,3 +572,91 @@ th { font-family: var(--title); font-weight: 800; }
   .pro-list span:not(.pro-ico) { font-size: 0.9rem; }
   footer .wrap, footer nav { justify-content: center; text-align: center; }
 }
+
+/* ---------- Travel guides (guides/*.html, made by scripts/make-guides.mjs) and the tracker page ---------- */
+
+.crumbs { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 18px 0 22px; color: var(--ink60); font-size: 0.92rem; }
+.crumbs a { color: var(--ink60); }
+.crumbs a:hover { color: var(--ink); }
+.crumbs [aria-current] { color: var(--ink); font-weight: 700; }
+
+.guide { max-width: 760px; padding-bottom: 40px; font-size: 1.08rem; line-height: 1.65; }
+.guide h1 { font-size: clamp(2.2rem, 6.5vw, 3.3rem); line-height: 1.06; margin-bottom: 0.25em; }
+.guide article h2 { font-size: clamp(1.5rem, 4vw, 1.9rem); margin: 1.7em 0 0.5em; letter-spacing: -0.01em; }
+.guide article h3 { font-size: 1.25rem; margin: 1.3em 0 0.4em; }
+.guide ul, .guide ol { padding-left: 1.3em; margin: 0 0 1em; }
+.guide li { margin-bottom: 0.4em; }
+.guide-meta { color: var(--ink60); font-weight: 700; font-size: 0.95rem; }
+.guide-fig { margin: 26px auto; max-width: 420px; text-align: center; }
+.guide-fig img { display: block; width: 100%; height: auto; border-radius: 22px; border: 1px solid var(--border); }
+.guide-fig figcaption { margin-top: 8px; color: var(--ink60); font-size: 0.92rem; }
+.guide-hero { max-width: 480px; margin-top: 18px; }
+.guide-fig.wide { max-width: none; } /* 16:9 pictures use the full column */
+
+/* The app banner: in the middle of each guide and at its end (never a sidebar, for phones) */
+.app-banner {
+  display: grid; grid-template-columns: auto 1fr; gap: 14px 16px; align-items: center;
+  margin: 34px 0; padding: 20px 22px; border-radius: 26px;
+  background: var(--sunset-tint); border: 1px solid var(--sunset-tint-border);
+}
+.app-banner > img { width: 64px; height: 64px; border-radius: 16px; }
+.app-banner b { display: block; font: 800 1.3rem/1.15 var(--title); color: var(--ink); }
+.app-banner p { margin: 4px 0 0; color: var(--ink60); font-size: 0.98rem; line-height: 1.45; }
+.app-banner .play-soon { grid-column: 1 / -1; justify-self: start; }
+@media (min-width: 640px) {
+  .app-banner { grid-template-columns: auto 1fr auto; padding: 22px 26px; }
+  .app-banner .play-soon { grid-column: auto; }
+}
+
+.related, .sources { margin-top: 44px; padding: 0; }
+.related h2, .sources h2 { font-size: 1.5rem; margin-bottom: 14px; }
+.related ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.related a {
+  display: block; padding: 16px 20px; border-radius: 20px; background: var(--white);
+  border: 1px solid var(--border); text-decoration: none; color: var(--ink); font-weight: 400;
+}
+.related a:hover { border-color: var(--sand-dash); color: var(--ink); }
+.related b { display: block; font: 800 1.1rem/1.25 var(--title); color: var(--teal-deep); margin-bottom: 4px; }
+.related span { color: var(--ink60); font-size: 0.95rem; line-height: 1.45; }
+.sources { font-size: 0.92rem; color: var(--ink60); }
+.sources a { overflow-wrap: anywhere; }
+
+/* The guides hub: one card per guide */
+.guide-hub { padding-bottom: 50px; }
+.guide-hub h1 { font-size: clamp(2.4rem, 7vw, 3.6rem); margin-bottom: 0.2em; }
+.guide-cards { list-style: none; padding: 0; margin: 30px 0 0; display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.guide-cards a {
+  display: flex; flex-direction: column; height: 100%; overflow: hidden; border-radius: 26px;
+  background: var(--white); border: 1px solid var(--border); text-decoration: none; color: var(--ink); font-weight: 400;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.guide-cards a:hover { color: var(--ink); transform: translateY(-3px); box-shadow: 0 10px 24px rgba(46, 43, 41, 0.08); }
+.guide-cards img { display: block; width: 100%; height: 220px; object-fit: cover; object-position: top; }
+.guide-cards span { display: block; padding: 16px 20px 20px; color: var(--ink60); font-size: 0.95rem; line-height: 1.45; }
+.guide-cards b { display: block; margin-bottom: 6px; font: 800 1.2rem/1.2 var(--title); color: var(--ink); }
+
+/* The tracker page: an intro, the features with store screenshots, then the questions */
+.tracker { padding-bottom: 30px; }
+.tracker-intro { max-width: 760px; }
+.tracker-intro h1 { font-size: clamp(2.3rem, 6.5vw, 3.6rem); line-height: 1.05; margin-bottom: 0.3em; }
+.tracker-feats { list-style: none; padding: 0; margin: 40px 0 0; display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.tracker-feats li { border-radius: 30px; padding: 22px 22px 0; overflow: hidden; display: flex; flex-direction: column; }
+.tracker-feats h2 { font-size: 1.45rem; margin-bottom: 0.3em; }
+.tracker-feats p { color: var(--ink60); margin-bottom: 18px; }
+.tracker-feats img { display: block; width: 78%; max-width: 300px; height: auto; margin: auto auto 0; border-radius: 18px 18px 0 0; }
+.tracker-feats li:nth-child(5n+1) { background: var(--sunset-tint); border: 1px solid var(--sunset-tint-border); }
+.tracker-feats li:nth-child(5n+2) { background: var(--teal-tint); border: 1px solid var(--teal-tint-border); }
+.tracker-feats li:nth-child(5n+3) { background: var(--sun-tint); border: 1px solid var(--sun-tint-border); }
+.tracker-feats li:nth-child(5n+4) { background: var(--lilac-tint); border: 1px solid var(--lilac-tint-border); }
+.tracker-feats li:nth-child(5n+5) { background: var(--sand-tint); border: 1px solid var(--sand); }
+.faq { max-width: 760px; margin-top: 60px; padding: 0; }
+.faq h2 { margin-bottom: 18px; }
+.faq details { border-bottom: 1px solid var(--border); padding: 14px 0; }
+.faq summary { cursor: pointer; font: 800 1.15rem/1.3 var(--title); }
+.faq details p { margin: 10px 0 2px; color: var(--ink60); }
+.more-link { text-align: center; margin: 28px 0 0; font-size: 1.05rem; }
+@media (max-width: 640px) {
+  .app-banner { text-align: left; }
+  .tracker-intro { text-align: center; }
+  .tracker-intro .lead { margin-inline: auto; }
+}
