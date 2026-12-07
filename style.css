@@ -592,6 +592,17 @@ th { font-family: var(--title); font-weight: 800; }
 .guide-fig figcaption { margin-top: 8px; color: var(--ink60); font-size: 0.92rem; }
 .guide-hero { max-width: 480px; margin-top: 18px; }
 .guide-fig.wide { max-width: none; } /* 16:9 pictures use the full column */
+/* Landscape photos from Wikimedia Commons, credited under each one as their licences ask */
+.guide-photo img { border: 0; }
+.photo-credit { display: block; font-size: 0.78rem; margin-top: 2px; }
+.photo-credit a { color: inherit; }
+/* A duel's two countries side by side, each with its name on the photo */
+.duel-photos { margin: 22px 0 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.duel-photos div { position: relative; }
+.duel-photos img { display: block; width: 100%; height: auto; border-radius: 18px; }
+.duel-photos div > span { position: absolute; left: 10px; bottom: 10px; padding: 3px 11px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92); font: 800 0.95rem/1.4 var(--title); color: var(--ink); }
+.duel-photos figcaption { grid-column: 1 / -1; text-align: center; color: var(--ink60); font-size: 0.92rem; }
 
 /* The app banner: in the middle of each guide and at its end (never a sidebar, for phones) */
 .app-banner {
@@ -643,7 +654,22 @@ th { font-family: var(--title); font-weight: 800; }
 .tracker-feats li { border-radius: 30px; padding: 22px 22px 0; overflow: hidden; display: flex; flex-direction: column; }
 .tracker-feats h2 { font-size: 1.45rem; margin-bottom: 0.3em; }
 .tracker-feats p { color: var(--ink60); margin-bottom: 18px; }
-.tracker-feats img { display: block; width: 78%; max-width: 300px; height: auto; margin: auto auto 0; border-radius: 18px 18px 0 0; }
+/* The top of a phone, the same dark frame as .phone: the screenshot sits inside the bezel and the
+   card cuts the phone off at the bottom */
+.tracker-feats .tphone {
+  position: relative; display: block; width: 78%; max-width: 300px; margin: auto auto 0;
+  padding: 9px 9px 0; background: #1D1B1A; border-radius: 40px 40px 0 0;
+  box-shadow: 0 20px 40px -18px rgba(110, 50, 20, 0.35), inset 0 0 0 1px #3A3634;
+}
+.tracker-feats .tphone::before {
+  /* the camera hole, in the status bar above the screenshot */
+  content: ""; position: absolute; top: 19px; left: 50%; width: 11px; aspect-ratio: 1;
+  transform: translateX(-50%); border-radius: 50%; background: #0B0A0A; z-index: 1;
+}
+.tracker-feats .tphone img {
+  display: block; width: 100%; height: auto; border-radius: 31px 31px 0 0;
+  border-top: 30px solid var(--paper); background: var(--paper);
+}
 .tracker-feats li:nth-child(5n+1) { background: var(--sunset-tint); border: 1px solid var(--sunset-tint-border); }
 .tracker-feats li:nth-child(5n+2) { background: var(--teal-tint); border: 1px solid var(--teal-tint-border); }
 .tracker-feats li:nth-child(5n+3) { background: var(--sun-tint); border: 1px solid var(--sun-tint-border); }
