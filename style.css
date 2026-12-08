@@ -205,6 +205,26 @@ a.play-soon:focus-visible { outline: 3px solid var(--teal, #4FA9B0); outline-off
 .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 26px; }
 .hero-note { margin: 14px 0 0; color: var(--ink60); font-weight: 700; font-size: 0.92rem; }
 
+/* "Notify me at launch" email signup, under the store buttons (hero and the last section) */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.notify { margin-top: 26px; max-width: 30rem; }
+.notify-lead { margin: 0 0 10px; font-weight: 700; font-size: 0.98rem; color: var(--ink); }
+.notify-row { display: flex; gap: 8px; padding: 5px; background: var(--white); border: 2px solid var(--border); border-radius: 999px; transition: border-color 0.15s ease; }
+.notify-row:focus-within { border-color: var(--teal); }
+.notify-row input { flex: 1; min-width: 0; padding: 10px 6px 10px 16px; border: 0; background: transparent; font: 700 1rem 'Nunito', sans-serif; color: var(--ink); outline: none; }
+.notify-row input::placeholder { color: var(--ink45); }
+.notify-row input[aria-invalid="true"] { color: var(--sunset-text); }
+.notify-row button { flex: none; padding: 10px 20px; border: 0; border-radius: 999px; background: var(--sunset); color: var(--white); font: 800 1rem 'Nunito', sans-serif; cursor: pointer; transition: background 0.15s ease; }
+.notify-row button:hover { background: var(--sunset-dark); }
+.notify-row button:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+.notify-row button:disabled { opacity: 0.6; cursor: default; }
+.notify-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.notify-msg { margin: 8px 0 0 18px; font-weight: 700; font-size: 0.88rem; color: var(--ink60); }
+.notify-msg.is-error { color: var(--sunset-text); }
+.notify-msg.is-ok { color: var(--teal-text); font-size: 0.98rem; }
+.notify.is-done .notify-row, .notify.is-done .notify-lead { display: none; }
+.notify.is-done .notify-msg { margin-left: 0; }
+
 .hero-art { position: relative; display: grid; place-items: center; padding: 34px 0 30px; }
 /* The globe: a canvas drawn by assets/js/globe.js, over the still picture it replaces once it
    has drawn (the picture stays if scripts don't run). */
@@ -499,6 +519,16 @@ section { padding: 84px 0; }
 @media (min-width: 820px) { .last { padding-inline: 150px; } }
 .last p { font-size: 1.18rem; max-width: 30em; margin: 0 auto 28px; color: rgba(255, 255, 255, 0.9); }
 .last .center-cta { justify-content: center; margin-top: 0; }
+.last .notify { margin: 30px auto 0; text-align: left; }
+.last .notify p { max-width: none; font-size: 0.98rem; }
+.last .notify-lead { margin: 0 0 10px; color: var(--white); text-align: center; }
+.last .notify-row { border-color: transparent; box-shadow: 0 4px 0 rgba(0, 0, 0, 0.12); }
+.last .notify-row:focus-within { border-color: var(--ink); }
+.last .notify-row button { background: var(--ink); }
+.last .notify-row button:hover { background: #000; }
+.last .notify-row button:focus-visible { outline-color: var(--white); }
+.last .notify-msg, .last .notify-msg.is-error, .last .notify-msg.is-ok { margin: 8px 0 0; text-align: center; color: rgba(255, 255, 255, 0.9); font-size: 0.88rem; }
+.last .notify-msg.is-error, .last .notify-msg.is-ok { color: var(--white); font-size: 0.98rem; }
 .last .play-soon { text-align: left; }
 .last .waves { position: absolute; opacity: 0.25; width: 260px; }
 .last .waves.a { left: -30px; top: 30px; }
@@ -561,6 +591,11 @@ th { font-family: var(--title); font-weight: 800; }
   .hero-copy, .feat-copy { text-align: center; }
   .lead, .feat p { margin-inline: auto; }
   .eyebrow { justify-content: center; }
+  .notify { margin-inline: auto; }
+  .notify-lead { text-align: center; }
+  .notify-msg { margin-left: 0; text-align: center; }
+  .notify-row input { padding-left: 12px; font-size: 0.95rem; }
+  .notify-row button { padding: 10px 16px; font-size: 0.95rem; }
   .cta { justify-content: center; flex-wrap: nowrap; gap: 8px; }
   .play-soon { padding: 9px 12px 9px 10px; gap: 8px; border-radius: 14px; text-align: left; }
   .play-soon svg { width: 20px; height: 22px; }
