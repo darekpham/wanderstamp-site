@@ -80,7 +80,21 @@
               <span><small>Coming soon to</small><strong>App Store</strong></span>
             </span>
           </div>
-          <p class="hero-note">Pre-register now · Get it free on launch day</p>
+          <!-- LAUNCH EMAILS: MailerLite signup form (double opt-in), same form in the hero and here.
+               Copy: wanderstamp-hq/posts/launch-email-copy.md. -->
+          <form class="notify" action="https://assets.mailerlite.com/jsonp/2855526/forms/206293151160206748/subscribe" method="post">
+            <p class="notify-lead" id="notify-lead-hero">On iPhone? Get one email when we launch.</p>
+            <div class="notify-row">
+              <label class="sr-only" for="notify-email-hero">Email address</label>
+              <input id="notify-email-hero" type="email" name="fields[email]" placeholder="your@email.com" autocomplete="email" required aria-describedby="notify-lead-hero">
+              <button type="submit">Notify me</button>
+            </div>
+            <!-- Spam trap: people never see or fill it; the script drops sign-ups that do (not sent) -->
+            <input class="notify-hp" type="text" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input type="hidden" name="ml-submit" value="1">
+            <input type="hidden" name="anticsrf" value="true">
+            <p class="notify-msg" role="status" aria-live="polite">No spam. Unsubscribe anytime.</p>
+          </form>
         </div>
         <div class="hero-art">
           <div class="globe-wrap">
@@ -283,6 +297,21 @@
               <span><small>Coming soon to</small><strong>App Store</strong></span>
             </span>
           </div>
+          <!-- LAUNCH EMAILS: MailerLite signup form (double opt-in), same form in the hero and here.
+               Copy: wanderstamp-hq/posts/launch-email-copy.md. -->
+          <form class="notify" action="https://assets.mailerlite.com/jsonp/2855526/forms/206293151160206748/subscribe" method="post">
+            <p class="notify-lead" id="notify-lead-last">On iPhone? Get one email when we launch.</p>
+            <div class="notify-row">
+              <label class="sr-only" for="notify-email-last">Email address</label>
+              <input id="notify-email-last" type="email" name="fields[email]" placeholder="your@email.com" autocomplete="email" required aria-describedby="notify-lead-last">
+              <button type="submit">Notify me</button>
+            </div>
+            <!-- Spam trap: people never see or fill it; the script drops sign-ups that do (not sent) -->
+            <input class="notify-hp" type="text" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input type="hidden" name="ml-submit" value="1">
+            <input type="hidden" name="anticsrf" value="true">
+            <p class="notify-msg" role="status" aria-live="polite">No spam. Unsubscribe anytime.</p>
+          </form>
         </div>
       </div>
     </section>
@@ -338,6 +367,49 @@
       for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
     }, { rootMargin: '0px 0px -8% 0px' });
     document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+    // "Notify me at launch": sends the email to MailerLite in the background and answers in place
+    // from its JSON reply. Without scripts the form posts normally. MailerLite then emails a link
+    // to confirm (double opt-in).
+    document.querySelectorAll('form.notify').forEach((form) => {
+      const input = form.querySelector('input[type=email]');
+      const msg = form.querySelector('.notify-msg');
+      const button = form.querySelector('button');
+      const say = (text, kind) => { msg.textContent = text; msg.className = 'notify-msg' + (kind ? ' is-' + kind : ''); };
+      form.noValidate = true;
+      input.addEventListener('input', () => { input.removeAttribute('aria-invalid'); });
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (form.querySelector('.notify-hp').value) return;
+        const email = input.value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+          input.setAttribute('aria-invalid', 'true');
+          say("That email doesn't look right. Mind checking it?", 'error');
+          input.focus();
+          return;
+        }
+        input.value = email;
+        button.disabled = true;
+        try {
+          const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+          const data = await res.json().catch(() => ({}));
+          if (data.success === true) {
+            form.classList.add('is-done');
+            say('Almost done! Check your inbox and tap the link to confirm.', 'ok');
+          } else if (data.errors && data.errors.fields && data.errors.fields.email) {
+            input.setAttribute('aria-invalid', 'true');
+            say("That email doesn't look right. Mind checking it?", 'error');
+            input.focus();
+          } else {
+            say('Something went wrong. Please try again in a moment.', 'error');
+          }
+        } catch {
+          say('Something went wrong. Please try again in a moment.', 'error');
+        } finally {
+          button.disabled = false;
+        }
+      });
+    });
   </script>
   <!-- The spinning hero globe: d3-geo, d3-array and topojson-client (ISC, see assets/js/LICENSES.txt), world shapes from world-atlas (Natural Earth). -->
   <script src="assets/js/d3-array.min.js" defer></script>
