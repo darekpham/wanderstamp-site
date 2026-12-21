@@ -147,7 +147,7 @@ a:hover { color: var(--sunset-text); }
 .btn-ghost:hover { color: var(--ink); border-color: var(--sand-dash); }
 
 /* The store buttons in our own badge style: "Get it on Google Play" (a link) and, greyed out with
-   .is-soon, "Coming later to App Store". */
+   .is-soon, "Coming soon / App Store" (no date, ever). */
 .play-soon {
   display: inline-flex; align-items: center; gap: 12px;
   padding: 11px 20px 11px 16px; border-radius: 16px;
@@ -204,8 +204,9 @@ a.play-soon:focus-visible { outline: 3px solid var(--teal, #4FA9B0); outline-off
 }
 @media (min-width: 900px) { .hero { grid-template-columns: 1.08fr 0.92fr; padding-top: 88px; padding-bottom: 72px; } }
 .hero h1 { margin-bottom: 0.3em; font-size: clamp(2.4rem, 6vw, 4rem); }
-/* The slogan (user, 2026-12-21): "Light up every / country / you visit" next to the globe; on narrower
-   screens the line breaks go and the title wraps by itself, with "you visit" always kept together. */
+/* The slogan (user, 2026-12-22): "Light up every / country you visit" on two lines, next to the globe
+   and on phones alike; "country you visit" is never split. Below 900 px the line break goes, so a
+   wide tablet can show it on one line. */
 .h1-end { white-space: nowrap; }
 @media (max-width: 899px) { .h1-br { display: none; } }
 .lead { font-size: clamp(1.1rem, 2.2vw, 1.3rem); color: var(--ink60); max-width: 26em; }
