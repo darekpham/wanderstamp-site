@@ -18,7 +18,7 @@
   var C = { rim: '#E3E0DA', sea: '#EEF3F2', grid: 'rgba(31,127,134,0.22)', land: '#E7E1D6',
     wish: '#E9B44C', visited: '#F26B3A', border: '#F5F4F1' };
   // Where to tap on the country page, in % of the screenshot (measured from the picture).
-  var VISITED_BTN = [27, 53.9], CLOSE_BTN = [90.6, 3.3];
+  var VISITED_BTN = [27.1, 59.6], CLOSE_BTN = [90, 5.8];
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   fetch('assets/world-110m.json').then(function (r) { return r.json(); }).then(function (topo) {

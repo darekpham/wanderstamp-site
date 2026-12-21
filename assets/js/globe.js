@@ -21,7 +21,7 @@
     [-21.9, 64.15], [10.75, 59.91], [18.07, 59.33], [-74.0, 40.71], [-99.13, 19.43],
     [-77.04, -12.05], [-71.97, -13.53], [-43.2, -22.9], [-70.67, -33.45], [-7.99, 31.63],
     [35.93, 31.95], [-123.12, 49.28], [174.76, -36.85]];
-  var C = { rim: '#E3E0DA', sea: '#EEF3F2', grid: 'rgba(31,127,134,0.22)', land: '#E7E1D6',
+  var C = { rim: '#E3E0DA', sea: '#EEF3F2', land: '#E7E1D6',
     wish: '#E9B44C', visited: '#F26B3A', border: '#F5F4F1', city: '#1F7F86' };
 
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -33,7 +33,6 @@
     var wish = group(function (f) { return WISHLIST.indexOf(f.properties.name) >= 0; });
     var land = group(function (f) { return VISITED.indexOf(f.properties.name) < 0 && WISHLIST.indexOf(f.properties.name) < 0; });
     var borders = topojson.mesh(topo, topo.objects.countries, function (a, b) { return a !== b; });
-    var grid = d3.geoGraticule10();
     var sphere = { type: 'Sphere' };
 
     var ctx = canvas.getContext('2d');
@@ -57,7 +56,7 @@
       ctx.clearRect(0, 0, size, size);
       ctx.beginPath(); ctx.arc(r, r, r - 1, 0, 2 * Math.PI); ctx.fillStyle = C.rim; ctx.fill();
       fill(sphere, C.sea);
-      ctx.beginPath(); path(grid); ctx.strokeStyle = C.grid; ctx.lineWidth = 0.8; ctx.stroke();
+      // No graticule on the hero globe (user, 2026-12-21): only the sea, the countries and the cities.
       fill(land, C.land);
       fill(wish, C.wish);
       fill(visited, C.visited);

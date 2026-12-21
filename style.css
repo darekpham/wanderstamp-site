@@ -145,8 +145,8 @@ a:hover { color: var(--sunset-text); }
 .btn-ghost { background: var(--white); color: var(--ink); border: 1px solid var(--border); }
 .btn-ghost:hover { color: var(--ink); border-color: var(--sand-dash); }
 
-/* "Coming soon to Google Play" stand-in until the app is live. Swap it for Google's official
-   badge (https://play.google.com/intl/en_us/badges/) once the store page exists. */
+/* The store buttons in our own badge style: "Get it on Google Play" (a link) and, greyed out with
+   .is-soon, "Coming later to App Store". */
 .play-soon {
   display: inline-flex; align-items: center; gap: 12px;
   padding: 11px 20px 11px 16px; border-radius: 16px;
@@ -156,7 +156,7 @@ a:hover { color: var(--sunset-text); }
 .play-soon svg { flex: none; }
 .play-soon small { display: block; font-size: 0.72rem; letter-spacing: 0.05em; opacity: 0.75; text-transform: uppercase; }
 .play-soon strong { font: 800 1.12rem/1.1 'Nunito', sans-serif; }
-/* The Google Play button is a link (pre-registration, then the store page) */
+/* The Google Play button is a link to the store page */
 a.play-soon { text-decoration: none; transition: transform 0.15s ease, box-shadow 0.15s ease; }
 a.play-soon:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #000; }
 a.play-soon:active { transform: translateY(2px); box-shadow: 0 2px 0 #000; }
@@ -271,7 +271,7 @@ a.play-soon:focus-visible { outline: 3px solid var(--teal, #4FA9B0); outline-off
   .feat-phone.flip { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
   .feat-phone.flip .phone-art { order: -1; }
 }
-/* The live globe sits exactly over the globe in the screenshot (its centre is 50.6% down the
+/* The live globe sits exactly over the globe in the screenshot (its centre is 47% down the
    picture and it is 93.8% of its width), and only shows once it has drawn. */
 .map-shot { position: relative; overflow: hidden; container-type: inline-size; }
 .map-shot > img { display: block; }
@@ -285,15 +285,14 @@ a.play-soon:focus-visible { outline: 3px solid var(--teal, #4FA9B0); outline-off
   position: absolute; background: #fff; line-height: 1; white-space: nowrap;
   padding: 0 0.6cqw 0.2cqw 0; font-family: var(--title); font-weight: 800; font-size: 6.32cqw;
 }
-.p-countries { right: 9.3%; top: calc(18.85% - 0.17em + 0.35cqw); font-size: 11.1cqw; color: var(--sunset); min-width: 14.5cqw; text-align: right; padding: 0 0 0.2cqw 1cqw; }
-.p-cities { left: 8.43%; top: calc(41.97% - 0.17em); color: var(--teal-deep); min-width: 8.6cqw; }
-.p-regions { left: 39.63%; top: calc(42.02% - 0.17em); color: var(--teal); min-width: 6.9cqw; }
-.p-conts { left: 70.74%; top: calc(41.97% - 0.17em); color: var(--sun); min-width: 3.9cqw; padding-right: 0; }
+/* The 1.1.0 passport card shows only the country count ("43/236": the overlay covers the 43) and
+   the bar; cities, regions and continents moved to Travel stats. */
+.p-countries { right: 21.26%; top: 21.13%; font-size: 12.22cqw; color: var(--sunset); min-width: 15.3cqw; text-align: right; padding: 0 0 0.2cqw 1cqw; }
 .pbar {
-  position: absolute; left: 9.35%; top: 29.35%; width: 81.3%; height: 1.2%;
+  position: absolute; left: 10%; top: 32.31%; width: 80%; height: 1.154%;
   border-radius: 999px; background: var(--sand); overflow: hidden;
 }
-.pbar i { display: block; height: 100%; width: 18.3%; border-radius: 999px; background: var(--sunset); }
+.pbar i { display: block; height: 100%; width: 18.2%; border-radius: 999px; background: var(--sunset); }
 
 /* The share phone: a loop like a screen recording. Share is tapped (the button sits at
    4.6% / 91.3% of the screenshot, 75% x 6.8% of it), the screen dims and a share sheet slides up,
@@ -386,13 +385,13 @@ a.play-soon:focus-visible { outline: 3px solid var(--teal, #4FA9B0); outline-off
 .sheet img { display: block; width: 100%; height: auto; }
 .map-shot.sheet-up .sheet { transform: none; }
 .visit-btn {
-  position: absolute; left: 5.19%; top: 50.38%; width: 43.52%; height: 7.07%;
+  position: absolute; left: 5.56%; top: 55.8%; width: 43.06%; height: 7.5%; opacity: 0;
   display: flex; align-items: center; justify-content: center; gap: 1.4cqw;
   border-radius: 999px; border: 0.55cqw solid var(--sunset); background: var(--paper);
   color: var(--sunset-dark); font: 800 3.7cqw/1 'Nunito', sans-serif;
 }
 .visit-btn svg { display: none; width: 4.2cqw; height: 4.2cqw; fill: currentColor; }
-.map-shot.visited .visit-btn { background: var(--sunset); color: var(--white); animation: btn-bounce 0.5s ease-out; }
+.map-shot.visited .visit-btn { opacity: 1; background: var(--sunset); color: var(--white); animation: btn-bounce 0.5s ease-out; }
 .map-shot.visited .visit-btn svg { display: block; }
 @keyframes btn-bounce { 0% { transform: scale(0.6); } 55% { transform: scale(1.14); } 100% { transform: scale(1); } }
 .tap {
@@ -403,7 +402,7 @@ a.play-soon:focus-visible { outline: 3px solid var(--teal, #4FA9B0); outline-off
 .tap.go { animation: tap-ring 0.6s ease-out; }
 .map-shot.pulse .tap { background: rgba(242, 107, 58, 0.25); border-color: var(--sunset); }
 @keyframes tap-ring { 0% { opacity: 0; transform: scale(0.4); } 25% { opacity: 1; transform: scale(0.75); } 100% { opacity: 0; transform: scale(1.25); } }
-.fill-globe { position: absolute; left: 3.1%; top: 26.25%; width: 93.8%; aspect-ratio: 1; border-radius: 50%; opacity: 0; transition: opacity 0.3s; }
+.fill-globe { position: absolute; left: 3.1%; top: 22.67%; width: 93.8%; aspect-ratio: 1; border-radius: 50%; opacity: 0; transition: opacity 0.3s; }
 .map-shot.live .fill-globe { opacity: 1; }
 
 /* Stickers: real stamps stuck on top of things */
@@ -715,6 +714,10 @@ th { font-family: var(--title); font-weight: 800; }
 .faq details { border-bottom: 1px solid var(--border); padding: 14px 0; }
 .faq summary { cursor: pointer; font: 800 1.15rem/1.3 var(--title); }
 .faq details p { margin: 10px 0 2px; color: var(--ink60); }
+/* The homepage's Questions: the column is centred on the page (user, 2026-12-21), the heading too;
+   questions and answers stay left-aligned. */
+.home-faq .faq { margin-left: auto; margin-right: auto; }
+.home-faq .faq h2 { text-align: center; }
 .more-link { text-align: center; margin: 28px 0 0; font-size: 1.05rem; }
 @media (max-width: 640px) {
   .app-banner { text-align: left; }
