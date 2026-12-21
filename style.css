@@ -4,7 +4,8 @@
 
 :root {
   color-scheme: light;
-  --paper: #F5F4F1;
+  --paper: #F5F4F1;        /* the app's own background: inside the phone screens only */
+  --bg: #FFFFFF;           /* the page (white since 21 Dec 2026, user) */
   --sunset: #F26B3A;
   --sunset-dark: #D2552A;
   --sunset-text: #A6411C;
@@ -42,7 +43,7 @@ html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-t
 
 body {
   margin: 0;
-  background: var(--paper);
+  background: var(--bg);
   color: var(--ink);
   font: 400 17px/1.6 'Nunito', system-ui, sans-serif;
   overflow-x: clip;
@@ -83,7 +84,7 @@ a:hover { color: var(--sunset-text); }
 }
 .site-head {
   position: sticky; top: 0; z-index: 20;
-  background: rgba(245, 244, 241, 0.86);
+  background: rgba(255, 255, 255, 0.86);
   -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
   border-bottom: 1px solid transparent;
   transition: border-color 0.2s;
@@ -158,7 +159,9 @@ a:hover { color: var(--sunset-text); }
 .play-soon strong { font: 800 1.12rem/1.1 'Nunito', sans-serif; }
 /* The Google Play button is a link to the store page */
 a.play-soon { text-decoration: none; transition: transform 0.15s ease, box-shadow 0.15s ease; }
-a.play-soon:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #000; }
+a.play-soon:hover { color: var(--white); transform: translateY(-2px); box-shadow: 0 6px 0 #000; }
+/* The badge text never changes colour on hover (user, 2026-12-21), whatever a:hover says. */
+.play-soon:hover, .play-soon:focus-visible { color: var(--white); }
 a.play-soon:active { transform: translateY(2px); box-shadow: 0 2px 0 #000; }
 a.play-soon:focus-visible { outline: 3px solid var(--teal, #4FA9B0); outline-offset: 3px; }
 /* Not out yet (the App Store): greyed out */
@@ -201,6 +204,10 @@ a.play-soon:focus-visible { outline: 3px solid var(--teal, #4FA9B0); outline-off
 }
 @media (min-width: 900px) { .hero { grid-template-columns: 1.08fr 0.92fr; padding-top: 88px; padding-bottom: 72px; } }
 .hero h1 { margin-bottom: 0.3em; font-size: clamp(2.4rem, 6vw, 4rem); }
+/* The slogan (user, 2026-12-21): "Light up every / country / you visit" next to the globe; on narrower
+   screens the line breaks go and the title wraps by itself, with "you visit" always kept together. */
+.h1-end { white-space: nowrap; }
+@media (max-width: 899px) { .h1-br { display: none; } }
 .lead { font-size: clamp(1.1rem, 2.2vw, 1.3rem); color: var(--ink60); max-width: 26em; }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 26px; }
 .hero-note { margin: 14px 0 0; color: var(--ink60); font-weight: 700; font-size: 0.92rem; }
@@ -219,6 +226,12 @@ a.play-soon:focus-visible { outline: 3px solid var(--teal, #4FA9B0); outline-off
 .notify-row button:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
 .notify-row button:disabled { opacity: 0.6; cursor: default; }
 .notify-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+/* Under the hero's store badges (user, 2026-12-21): small and grey like "No spam…", with room
+   before the email form below. Centred on phones with the rest of the hero. */
+/* The form's note is empty until it shows a success or error message (user, 2026-12-21: no default note). */
+.notify-msg:empty { margin: 0; }
+.hero-free { margin: 12px 0 0; font-weight: 700; font-size: 0.88rem; color: var(--ink60); }
+.hero-free + .notify { margin-top: 30px; }
 .notify-msg { margin: 8px 0 0 18px; font-weight: 700; font-size: 0.88rem; color: var(--ink60); }
 .notify-msg.is-error { color: var(--sunset-text); }
 .notify-msg.is-ok { color: var(--teal-text); font-size: 0.98rem; }
@@ -538,7 +551,7 @@ section { padding: 84px 0; }
 footer { padding: 44px 0 52px; color: var(--ink60); font-size: 0.93rem; }
 footer .wrap {
   display: flex; flex-wrap: wrap; gap: 10px 22px; justify-content: space-between; align-items: center;
-  padding-top: 26px;
+  padding-top: 26px; border-top: 1px solid var(--border);
 }
 footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
 footer a { color: var(--ink60); }
@@ -717,8 +730,13 @@ th { font-family: var(--title); font-weight: 800; }
 /* The homepage's Questions: the column is centred on the page (user, 2026-12-21), the heading too;
    questions and answers stay left-aligned. */
 .home-faq .faq { margin-left: auto; margin-right: auto; }
-.home-faq .faq h2 { text-align: center; }
+.home-faq .faq h2 { text-align: center; margin-bottom: 10px; }
+.home-faq .section-head { margin-bottom: 26px; }
 .more-link { text-align: center; margin: 28px 0 0; font-size: 1.05rem; }
+/* The FAQ page (faq.html): the questions grouped under headings, one column like the policy pages. */
+.faq-page .faq { margin-top: 36px; }
+.faq-page .faq h2 { margin-top: 0; }
+.faq-page .more-link { margin-top: 44px; }
 @media (max-width: 640px) {
   .app-banner { text-align: left; }
   .tracker-intro { text-align: center; }
