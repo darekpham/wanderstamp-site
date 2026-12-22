@@ -26,7 +26,8 @@
 
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  fetch('assets/world-110m.json').then(function (r) { return r.json(); }).then(function (topo) {
+  // One download of the map shared by globe.js and map-fill.js.
+  (window.wsWorld = window.wsWorld || fetch('assets/world-110m.json').then(function (r) { return r.json(); })).then(function (topo) {
     var all = topojson.feature(topo, topo.objects.countries).features;
     var group = function (test) { return { type: 'FeatureCollection', features: all.filter(test) }; };
     var visited = group(function (f) { return VISITED.indexOf(f.properties.name) >= 0; });

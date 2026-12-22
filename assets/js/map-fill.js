@@ -21,7 +21,8 @@
   var VISITED_BTN = [27.1, 59.6], CLOSE_BTN = [90, 5.8];
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  fetch('assets/world-110m.json').then(function (r) { return r.json(); }).then(function (topo) {
+  // One download of the map shared by globe.js and map-fill.js.
+  (window.wsWorld = window.wsWorld || fetch('assets/world-110m.json').then(function (r) { return r.json(); })).then(function (topo) {
     var all = topojson.feature(topo, topo.objects.countries).features;
     var byName = {};
     all.forEach(function (f) { byName[f.properties.name] = f; });

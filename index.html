@@ -3,20 +3,42 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Wanderstamp: Countries Visited</title>
-  <meta name="description" content="Track the countries, cities and regions you've visited on one beautiful map, build your travel passport and share it with friends.">
+  <title>Wanderstamp: Countries Visited Map &amp; Travel Tracker</title>
+  <meta name="description" content="Mark the countries and cities you've visited on a 3D globe, collect a passport stamp for each country and share your travel map. Free on Android, no ads.">
+  <link rel="canonical" href="https://wanderstamp.app/">
   <meta name="theme-color" content="#FFFFFF">
-  <meta property="og:title" content="Wanderstamp: Countries Visited">
-  <meta property="og:description" content="How much of the world have you visited? Mark countries and cities, share your travel map and fill your passport with stamps.">
+  <meta property="og:title" content="Wanderstamp: Countries Visited Map &amp; Travel Tracker">
+  <meta property="og:description" content="Mark the countries and cities you've visited on a 3D globe, collect a passport stamp for each country and share your travel map. Free on Android, no ads.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://wanderstamp.app/assets/icon.png">
+  <meta property="og:url" content="https://wanderstamp.app/">
+  <meta property="og:site_name" content="Wanderstamp">
+  <meta property="og:image" content="https://wanderstamp.app/assets/share.jpg?v=2026-12-22">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Wanderstamp: light up every country you visit. A phone showing the app's globe with visited countries in orange.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Nunito:wght@400;600;700;800&display=swap">
-  <link rel="stylesheet" href="style.css?v=2026-12-21g">
+  <link rel="stylesheet" href="style.css?v=2026-12-22">
   <script>document.documentElement.classList.add('js');</script>
+  <!-- iPhone or Android, before the first paint so nothing jumps (style.css "Store order"). iPads that
+       say they are a Mac count as computers. Without JavaScript, or on other devices, both show as usual. -->
+  <script>
+    (function (d, u) {
+      var os = /iPhone|iPod|iPad/.test(u) ? 'is-ios' : /Android/i.test(u) ? 'is-android' : '';
+      if (os) d.classList.add(os);
+      // On iPhone the "Get notified" form comes before the store buttons. Called right after each
+      // form, so it moves before it is painted, and the keyboard order follows what is seen.
+      window.wsFormFirst = function () {
+        var form = document.currentScript.previousElementSibling;
+        var cta = form.parentNode.querySelector('.cta');
+        if (os === 'is-ios' && cta) cta.parentNode.insertBefore(form, cta);
+      };
+    })(document.documentElement, navigator.userAgent);
+  </script>
   <!-- Keep the answers in step with the FAQ at the bottom of the page (the visible text and this markup must match). -->
   <script type="application/ld+json">
   {
@@ -51,6 +73,50 @@
     ]
   }
   </script>
+  <!-- What the app is, for Google. Only true facts: no rating, reviews or download numbers. The price of 0
+       is Google's way to describe a free app (user OK, 22 Dec); visitors never see it. sameAs = the footer's social links. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "MobileApplication",
+        "@id": "https://wanderstamp.app/#app",
+        "name": "Wanderstamp",
+        "description": "Mark the countries and cities you've visited on a 3D globe, collect a passport stamp for each country and share your travel map.",
+        "operatingSystem": "Android",
+        "applicationCategory": "TravelApplication",
+        "url": "https://wanderstamp.app/",
+        "installUrl": "https://play.google.com/store/apps/details?id=app.wanderstamp.android",
+        "image": "https://wanderstamp.app/assets/icon.png",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+        "publisher": { "@id": "https://wanderstamp.app/#organization" }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://wanderstamp.app/#organization",
+        "name": "Wanderstamp",
+        "url": "https://wanderstamp.app/",
+        "logo": "https://wanderstamp.app/assets/icon.png",
+        "sameAs": [
+          "https://www.instagram.com/wanderstamp.app/",
+          "https://www.tiktok.com/@wanderstamp.app",
+          "https://www.threads.net/@wanderstamp.app",
+          "https://www.youtube.com/@Wanderstampapp",
+          "https://www.facebook.com/wanderstampapp/",
+          "https://x.com/wanderstampapp"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://wanderstamp.app/#website",
+        "name": "Wanderstamp",
+        "url": "https://wanderstamp.app/",
+        "publisher": { "@id": "https://wanderstamp.app/#organization" }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -80,7 +146,7 @@
   <header class="site-head">
     <div class="wrap top">
       <a class="brand" href="./">
-        <img src="assets/icon.png" alt="" width="40" height="40">
+        <img src="assets/brand-icon.png" alt="" width="40" height="40">
         Wanderstamp
       </a>
       <nav aria-label="Main">
@@ -130,17 +196,18 @@
             <input type="hidden" name="anticsrf" value="true">
             <p class="notify-msg" role="status" aria-live="polite"></p>
           </form>
+          <script>wsFormFirst();</script>
         </div>
         <div class="hero-art">
           <div class="globe-wrap">
-            <img class="globe-hero" src="assets/obj-globe.png" alt="" width="560" height="560">
+            <img class="globe-hero" src="assets/obj-globe.webp" alt="" width="560" height="560">
             <canvas role="img" aria-label="A spinning Wanderstamp globe: visited countries in orange, bucket list countries in yellow and visited cities as teal dots"></canvas>
           </div>
-          <img class="sticker s1" src="assets/stamp-canada.png" alt="" width="258" height="304">
-          <img class="sticker s2" src="assets/stamp-australia.png" alt="" width="251" height="297">
+          <img class="sticker s1" src="assets/stamp-canada.webp" alt="" width="258" height="304">
+          <img class="sticker s2" src="assets/stamp-australia.webp" alt="" width="251" height="297">
           <div class="stat-card c1"><b>43</b>countries</div>
-          <div class="stat-card c2"><b>42</b>cities</div>
-          <div class="stat-card c3"><b>18.3%</b>of the world</div>
+          <div class="stat-card c2"><b>37</b>cities</div>
+          <div class="stat-card c3"><b>18.2%</b>of the world</div>
         </div>
       </div>
     </div>
@@ -187,7 +254,7 @@
             <div class="feat-art phone-art">
               <figure class="phone">
                 <div class="screen"><div class="pass-shot">
-                  <img src="assets/shot-passport.jpg?v=2026-12-21" alt="My passport: an ID card with the traveller's name, home country Japan and 43 countries, then 37 cities, 16 regions, 6 of 7 continents and the first stamps" width="540" height="1040" loading="lazy">
+                  <img src="assets/shot-passport.jpg?v=2026-12-21" alt="My passport: the traveller's ID card with home country Japan, the countries visited and a bar showing the share of the world, links to Visited places and Travel stats, and the stamp collection by continent" width="540" height="1040" loading="lazy">
                   <span class="pnum p-countries" data-to="43" aria-hidden="true">43</span>
                   <span class="pbar" data-fill="18.2%" aria-hidden="true"><i></i></span>
                 </div></div>
@@ -344,6 +411,7 @@
             <input type="hidden" name="anticsrf" value="true">
             <p class="notify-msg" role="status" aria-live="polite"></p>
           </form>
+          <script>wsFormFirst();</script>
         </div>
       </div>
     </section>
@@ -480,8 +548,8 @@
   <script src="assets/js/d3-array.min.js" defer></script>
   <script src="assets/js/d3-geo.min.js" defer></script>
   <script src="assets/js/topojson-client.min.js" defer></script>
-  <script src="assets/js/globe.js?v=2026-12-21" defer></script>
-  <script src="assets/js/map-fill.js?v=2026-12-21" defer></script>
+  <script src="assets/js/globe.js?v=2026-12-22" defer></script>
+  <script src="assets/js/map-fill.js?v=2026-12-22" defer></script>
   <script src="assets/js/count-up.js?v=2026-11-27" defer></script>
   <script src="assets/js/stamp-fill.js?v=2026-11-27" defer></script>
   <!-- Cloudflare Web Analytics: cookie-free visit counts (see privacy.html#website) -->

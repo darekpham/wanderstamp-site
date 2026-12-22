@@ -743,3 +743,15 @@ th { font-family: var(--title); font-weight: 800; }
   .tracker-intro { text-align: center; }
   .tracker-intro .lead { margin-inline: auto; }
 }
+
+/* Store order (index.html): on iPhone the "Get notified" form comes first and Google Play second,
+   smaller and without its shadow; on Android the hero has no email form (the last section keeps
+   it). Computers, other devices and pages without JavaScript show both as before. */
+.is-ios .notify + .cta { margin-top: 20px; }
+.is-ios .cta .play-soon { padding: 6px 12px 6px 9px; gap: 7px; border-radius: 12px; box-shadow: none; }
+.is-ios .cta a.play-soon:hover { box-shadow: none; }
+.is-ios .cta .play-soon svg { width: 16px; height: 18px; }
+.is-ios .cta .play-soon small { font-size: 0.55rem; letter-spacing: 0.03em; }
+.is-ios .cta .play-soon strong { font-size: 0.86rem; }
+.is-ios .last .notify { margin-top: 0; }
+.is-android .hero-copy .notify { display: none; }
