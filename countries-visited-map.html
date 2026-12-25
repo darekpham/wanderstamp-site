@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Countries Visited Map: How to Make Your Own Travel Map</title>
+  <meta name="description" content="Make a map of the countries you've visited in minutes: step by step on paper, in Google Sheets or Excel, with an online map maker or with an app.">
+  <link rel="canonical" href="https://wanderstamp.app/countries-visited-map">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta property="og:title" content="Countries Visited Map: How to Make Your Own Travel Map">
+  <meta property="og:description" content="Make a map of the countries you've visited in minutes: step by step on paper, in Google Sheets or Excel, with an online map maker or with an app.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://wanderstamp.app/countries-visited-map">
+  <meta property="og:site_name" content="Wanderstamp">
+  <meta property="og:image" content="https://wanderstamp.app/assets/share.jpg?v=2026-12-22">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Wanderstamp: light up every country you visit. A phone showing the app's globe with visited countries in orange.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Nunito:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="style.css?v=2026-12-25-4">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://wanderstamp.app/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Countries visited map",
+      "item": "https://wanderstamp.app/countries-visited-map"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is there a free countries visited map?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Google Sheets is free with a Google account, many online map makers are free, and so are many apps. Wanderstamp is free on Android, with no ads."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I make a map of the countries I've been to on my phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. A travel map app is the easiest way, because you can add a country the moment you arrive. Wanderstamp is on Android now; the iPhone version is coming soon."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I make a map of only the countries I've visited in Europe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. In Google Sheets, choose Europe as the region of your geo chart. In an app with a globe, turn it to Europe and zoom in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do some countries look so big on my travel map?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most flat world maps stretch the areas near the poles. A globe, or an equal-area map, shows countries in the right proportion to each other."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-head">
+    <div class="wrap top">
+      <a class="brand" href="./">
+        <img src="assets/brand-icon.png" alt="" width="40" height="40">
+        Wanderstamp
+      </a>
+      <nav class="menu" aria-label="Main">
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-list" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="m1" d="M4 7h16"/><path class="m2" d="M4 12h16"/><path class="m3" d="M4 17h16"/></svg><span class="sr-only">Menu</span></button>
+        <ul class="menu-list" id="menu-list">
+          <li><a href="./#how">Features</a></li>
+          <li><a href="./#pro">Pro</a></li>
+          <li><a href="faq">FAQ</a></li>
+        </ul>
+        <a class="pill" href="https://play.google.com/store/apps/details?id=app.wanderstamp.android&amp;referrer=utm_source%3Dsite_map" target="_blank" rel="noopener">Get the app</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap sp">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="./">Home</a><span aria-hidden="true">›</span><span aria-current="page">Countries visited map</span></nav>
+
+    <div class="sp-intro has-shot">
+      <div class="sp-intro-copy">
+        <h1>Countries visited map: how to make your own</h1>
+        <p class="lead">A countries visited map is a world map with the countries you've been to coloured in, so you can see your travels at a glance. You can make one in a few minutes: on paper, in a spreadsheet, with an online map maker or with an app on your phone.</p>
+        <p class="lead">Here are the steps for each.</p>
+      </div>
+      <figure class="sp-shot sp-hero-shot"><div class="phone"><div class="screen"><img src="assets/shot-map.webp?v=2026-12-24" alt="A world map in the Wanderstamp app with visited countries filled in" width="540" height="1040" fetchpriority="high"></div></div></figure>
+    </div>
+
+    <article class="sp-article">
+<div class="sp-body">
+<h2>Three ways to make your map</h2>
+<h3>1. On paper</h3>
+<ol>
+<li>Print a blank world map, or buy a wall map that you're happy to draw on.</li>
+<li>Choose one pen colour for countries you've visited and a lighter one for places you'd like to go.</li>
+<li>Colour in each country, and write the year of your first visit next to it in small letters.</li>
+<li>Pin it where you'll see it, and add each new country after a trip.</li>
+</ol>
+<p>Paper is lovely on a wall, but hard to correct and impossible to carry. If you're weighing a scratch-off map against an app, see our <a href="digital-scratch-map">digital scratch map page</a>.</p>
+<h3>2. In a spreadsheet or an online map maker</h3>
+<p>A spreadsheet doubles as your travel list. Start with three columns:</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Country, Year, Cities"><table>
+<thead><tr><th scope="col">Country</th><th scope="col">Year</th><th scope="col">Cities</th></tr></thead>
+<tbody>
+<tr><td>Portugal</td><td>2019</td><td>Lisbon, Porto</td></tr>
+<tr><td>Japan</td><td>2023</td><td>Tokyo, Kyoto</td></tr>
+<tr><td>Morocco</td><td>2025</td><td>Marrakech</td></tr>
+</tbody>
+</table></div>
+<p><strong>In Google Sheets (free with a Google account):</strong></p>
+<ol>
+<li>Type your list as above, one country per row.</li>
+<li>Select only the Country and Year columns. A geo chart needs a column of places and a column of numbers, so the year works as the number: older and newer trips get different shades.</li>
+<li>Click <strong>Insert → Chart</strong>.</li>
+<li>In the chart editor, under <strong>Setup → Chart type</strong>, choose <strong>Geo chart</strong>.</li>
+<li>To change colours, double-click the chart, click <strong>Customise</strong>, then <strong>Geo</strong>.</li>
+</ol>
+<p><strong>In Excel:</strong> map charts need a Microsoft 365 subscription. Select a cell in your list, then go to <strong>Insert → Charts → Maps → Filled Map</strong>. Microsoft notes that you need to be online to create a new map chart, and that an entry like &quot;Washington, United States&quot; should be split into two columns.</p>
+<p><strong>With an online map maker:</strong></p>
+<ol>
+<li>Open a visited-countries map maker in your browser.</li>
+<li>Click each country you've been to, or tick it in the list.</li>
+<li>Pick your colours and, if offered, turn on the count of countries.</li>
+<li>Download the map as an image, or copy the link if the site keeps your map.</li>
+</ol>
+<p>Many map makers don't save your map unless you keep that link or make an account, so keep your list somewhere too.</p>
+<h3>3. With an app</h3>
+<figure class="sp-shot"><div class="phone"><div class="screen"><img src="assets/shot-country.webp?v=2026-12-24" alt="A country page with its cities and attractions" width="540" height="1040" loading="lazy"></div></div></figure>
+<p>A travel map app keeps your list and your map together on your phone, so you can add a country the day you arrive. Wanderstamp is one of these, and it's ours. Here's how it works:</p>
+<ol>
+<li>Install Wanderstamp from Google Play. You can start as a guest, without an account.</li>
+<li>Tap a country on the globe, or tap <strong>Search</strong> and type its name, then tap <strong>Visited</strong>. The country fills in and its stamp lands in your passport.</li>
+<li>Tap the stamp on the country's page to add the year you went.</li>
+<li>On the same page, mark the cities and attractions you visited.</li>
+<li>When your map is ready, share it as a travel card or save it to your photos.</li>
+</ol>
+<div class="cta sp-cta">
+        <!-- STORE BUTTONS: the same button as on the home page; change it there and here together. -->
+        <a class="play-soon" href="https://play.google.com/store/apps/details?id=app.wanderstamp.android&amp;referrer=utm_source%3Dsite_map" target="_blank" rel="noopener" aria-label="Get it on Google Play">
+          <svg width="24" height="26" viewBox="0 0 26 28" aria-hidden="true">
+    <path d="M1.5 1.2 14.6 14 1.5 26.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4Z" fill="#4FA9B0"/>
+    <path d="m19 9.6-4.4 4.4-13.1-12.8c.5-.4 1.2-.5 1.9-.1L19 9.6Z" fill="#E9B44C"/>
+    <path d="m19 18.4-15.6 8.5c-.7.4-1.4.3-1.9-.1L14.6 14l4.4 4.4Z" fill="#F26B3A"/>
+    <path d="m24 15.6-5 2.8-4.4-4.4L19 9.6l5 2.8c1.2.7 1.2 2.5 0 3.2Z" fill="#F5F4F1"/>
+  </svg>
+          <span><small>Get it on</small><strong>Google Play</strong></span>
+        </a>
+      </div>
+<p>Wanderstamp is free on Android and works offline. An iPhone version is coming soon.</p>
+<h2>A map of Europe (or any one continent)</h2>
+<p>If most of your trips are in one part of the world, a map of one continent is easier to read than a world map full of empty space.</p>
+<ul>
+<li><strong>In Google Sheets:</strong> double-click the chart, click <strong>Customise → Geo</strong>, and choose a region, such as Europe, instead of the world.</li>
+<li><strong>In Excel:</strong> double-click the map to open the format pane. Under the map's series options, <strong>Map area</strong> changes how far the map is zoomed, from a single region up to the whole world.</li>
+<li><strong>In an app:</strong> on a globe, turn it to Europe and pinch to zoom in. In Wanderstamp, country borders get more detailed as you zoom, which makes small countries easier to tap.</li>
+</ul>
+<h2>What to count</h2>
+<p>Decide once what counts as &quot;visited&quot;, so your map means the same thing in ten years. Many travellers count a country once they've left the airport, and some also count overseas territories separately. Our guide on <a href="guides/how-to-keep-track-of-countries-visited">how to keep track of the countries you've visited</a> goes through the common rules.</p>
+<h2>What the colours on your map mean</h2>
+<ul>
+<li><strong>One strong colour for &quot;visited&quot;.</strong> Keep it bold, so your map is readable even as a small picture on a phone.</li>
+<li><strong>A second, softer colour for &quot;want to go&quot;.</strong> It turns your map into a plan as well as a record. In Wanderstamp, bucket list countries show up in yellow.</li>
+<li><strong>Shades only if they mean something,</strong> such as the year you went or countries you've lived in. More than three or four colours gets hard to read.</li>
+</ul>
+<p>Flat maps have one catch: many use the Mercator projection, which makes countries near the poles look much bigger than they are. Greenland looks about as big as Africa, while Africa is around fourteen times larger. So if a trip to Scandinavia seems to fill half your map, that's the projection, not your travels. A globe avoids the problem.</p>
+<div class="sp-row"><div class="sp-row-copy">
+<h2>Share your map</h2>
+<figure class="sp-shot"><div class="phone"><div class="screen"><img src="assets/shot-share.webp?v=2026-12-24" alt="A travel card with a map and stats, ready to share" width="540" height="1040" loading="lazy"></div></div></figure>
+<ul>
+<li><strong>For friends and family:</strong> a picture in the group chat or your story is enough. Many apps make a ready-made card with your map and a few numbers; in Wanderstamp it's the travel card, and the passport design is free.</li>
+<li><strong>For a blog or website:</strong> a clean picture with a short list of countries and years works best, and it's easy to update once a year.</li>
+</ul>
+<p>A shared map shows where you've been, not where you live. If you'd rather keep that private, leave your home city out of a public picture.</p>
+</div></div>
+<h2>Keep it up to date</h2>
+<p>Add each trip within a week, while the details are fresh. Once a year, check your map against your photos: if location was switched on for your phone's camera, your pictures carry the place they were taken, which is a good way to find a forgotten day trip across a border.</p>
+<div class="cta sp-cta">
+        <!-- STORE BUTTONS: the same button as on the home page; change it there and here together. -->
+        <a class="play-soon" href="https://play.google.com/store/apps/details?id=app.wanderstamp.android&amp;referrer=utm_source%3Dsite_map" target="_blank" rel="noopener" aria-label="Get it on Google Play">
+          <svg width="24" height="26" viewBox="0 0 26 28" aria-hidden="true">
+    <path d="M1.5 1.2 14.6 14 1.5 26.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4Z" fill="#4FA9B0"/>
+    <path d="m19 9.6-4.4 4.4-13.1-12.8c.5-.4 1.2-.5 1.9-.1L19 9.6Z" fill="#E9B44C"/>
+    <path d="m19 18.4-15.6 8.5c-.7.4-1.4.3-1.9-.1L14.6 14l4.4 4.4Z" fill="#F26B3A"/>
+    <path d="m24 15.6-5 2.8-4.4-4.4L19 9.6l5 2.8c1.2.7 1.2 2.5 0 3.2Z" fill="#F5F4F1"/>
+  </svg>
+          <span><small>Get it on</small><strong>Google Play</strong></span>
+        </a>
+      </div>
+</div>
+<section class="faq sp-faq" aria-labelledby="faq-h">
+<h2 id="faq-h">Questions</h2>
+<details><summary>Is there a free countries visited map?</summary><p>Yes. Google Sheets is free with a Google account, many online map makers are free, and so are many apps. Wanderstamp is free on Android, with no ads.</p></details>
+<details><summary>Can I make a map of the countries I've been to on my phone?</summary><p>Yes. A travel map app is the easiest way, because you can add a country the moment you arrive. Wanderstamp is on Android now; the iPhone version is coming soon.</p></details>
+<details><summary>Can I make a map of only the countries I've visited in Europe?</summary><p>Yes. In Google Sheets, choose Europe as the region of your geo chart. In an app with a globe, turn it to Europe and zoom in.</p></details>
+<details><summary>Why do some countries look so big on my travel map?</summary><p>Most flat world maps stretch the areas near the poles. A globe, or an equal-area map, shows countries in the right proportion to each other.</p></details>
+</section>
+<section class="sp-related" aria-labelledby="related-h">
+<h2 id="related-h">Related pages</h2>
+<ul>
+<li><a href="countries-visited-tracker">Countries visited tracker</a>: how the Wanderstamp app works</li>
+<li><a href="digital-scratch-map">Digital scratch map</a>: paper scratch map or app?</li>
+<li><a href="best-apps-to-track-countries-visited">Best apps to track countries visited</a>: a fair comparison</li>
+<li><a href="guides/how-to-keep-track-of-countries-visited">How to keep track of the countries you've visited</a></li>
+<li><a href="faq">FAQ</a></li>
+</ul>
+</section>
+    </article>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-groups">
+        <nav class="foot-group" aria-labelledby="foot-app">
+          <p class="foot-h" id="foot-app">App</p>
+          <ul>
+            <li><a href="./#how">Features</a></li>
+            <li><a href="./#pro">Pro</a></li>
+            <li><a href="guides/">Blog</a></li>
+          </ul>
+        </nav>
+        <nav class="foot-group" aria-labelledby="foot-track">
+          <p class="foot-h" id="foot-track">Track your travels</p>
+          <ul>
+            <li><a href="countries-visited-tracker">Track countries visited</a></li>
+            <li><a href="countries-visited-map">Countries visited map</a></li>
+            <li><a href="digital-scratch-map">Digital scratch map</a></li>
+            <li><a href="best-apps-to-track-countries-visited">Best apps to track countries</a></li>
+            <li><a href="guides/how-to-keep-track-of-countries-visited">How to keep track of countries</a></li>
+          </ul>
+        </nav>
+        <nav class="foot-group" aria-labelledby="foot-help">
+          <p class="foot-h" id="foot-help">Help &amp; Support</p>
+          <ul>
+            <li><a href="faq">FAQ</a></li>
+            <li><a href="privacy.html">Privacy policy</a></li>
+            <li><a href="terms.html">Terms</a></li>
+            <li><a href="mailto:dndtech.biz@gmail.com?subject=Wanderstamp">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="foot-base">
+        <span>© 2026 Wanderstamp</span>
+      <!-- SOCIAL LINKS: the brands' own glyphs (from Simple Icons, CC0), one colour, inline so the
+           site loads nothing from other servers. -->
+      <nav class="social" aria-label="Wanderstamp on social media">
+        <a href="https://www.instagram.com/wanderstamp.app/" target="_blank" rel="noopener" aria-label="Wanderstamp on Instagram" title="Instagram">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>
+        </a>
+        <a href="https://www.tiktok.com/@wanderstamp.app" target="_blank" rel="noopener" aria-label="Wanderstamp on TikTok" title="TikTok">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+        </a>
+        <a href="https://www.threads.net/@wanderstamp.app" target="_blank" rel="noopener" aria-label="Wanderstamp on Threads" title="Threads">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg>
+        </a>
+        <a href="https://www.youtube.com/@Wanderstampapp" target="_blank" rel="noopener" aria-label="Wanderstamp on YouTube" title="YouTube">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+        <a href="https://www.facebook.com/wanderstampapp/" target="_blank" rel="noopener" aria-label="Wanderstamp on Facebook" title="Facebook">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>
+        </a>
+        <a href="https://x.com/wanderstampapp" target="_blank" rel="noopener" aria-label="Wanderstamp on X" title="X">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg>
+        </a>
+      </nav>
+      </div>
+    </div>
+  </footer>
+  <!-- Cloudflare Web Analytics: cookie-free visit counts (see privacy.html#website) -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "97a57432d926497fa99a7f23f5594fce"}'></script>
+  <script src="assets/js/menu.js?v=2026-12-25" defer></script>
+</body>
+</html>

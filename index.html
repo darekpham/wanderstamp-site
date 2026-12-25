@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Nunito:wght@400;600;700;800&display=swap">
-  <link rel="stylesheet" href="style.css?v=2026-12-22">
+  <link rel="stylesheet" href="style.css?v=2026-12-25-4">
   <script>document.documentElement.classList.add('js');</script>
   <!-- iPhone or Android, before the first paint so nothing jumps (style.css "Store order"). iPads that
        say they are a Mac count as computers. Without JavaScript, or on other devices, both show as usual. -->
@@ -149,7 +149,13 @@
         <img src="assets/brand-icon.png" alt="" width="40" height="40">
         Wanderstamp
       </a>
-      <nav aria-label="Main">
+      <nav class="menu" aria-label="Main">
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-list" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="m1" d="M4 7h16"/><path class="m2" d="M4 12h16"/><path class="m3" d="M4 17h16"/></svg><span class="sr-only">Menu</span></button>
+        <ul class="menu-list" id="menu-list">
+          <li><a href="#how">Features</a></li>
+          <li><a href="#pro">Pro</a></li>
+          <li><a href="faq">FAQ</a></li>
+        </ul>
         <a class="pill" href="#get">Get the app</a>
       </nav>
     </div>
@@ -232,10 +238,10 @@
             <div class="feat-art phone-art">
               <figure class="phone">
                 <div class="screen"><div class="map-shot">
-                  <img src="assets/shot-map.jpg?v=2026-12-21" alt="The map screen: tap Vietnam, mark it as visited on its page, and it fills in orange on the globe" width="540" height="1040" loading="lazy">
+                  <img src="assets/shot-map.webp?v=2026-12-24" alt="The map screen: tap Vietnam, mark it as visited on its page, and it fills in orange on the globe" width="540" height="1040" loading="lazy">
                   <canvas class="fill-globe" aria-hidden="true"></canvas>
                   <div class="sheet" aria-hidden="true">
-                    <img src="assets/shot-country.jpg?v=2026-12-21" alt="" width="540" height="1040" loading="lazy">
+                    <img src="assets/shot-country.webp?v=2026-12-24" alt="" width="540" height="1040" loading="lazy">
                     <span class="visit-btn"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>Visited</span>
                   </div>
                   <span class="tap" aria-hidden="true"></span>
@@ -254,7 +260,7 @@
             <div class="feat-art phone-art">
               <figure class="phone">
                 <div class="screen"><div class="pass-shot">
-                  <img src="assets/shot-passport.jpg?v=2026-12-21" alt="My passport: the traveller's ID card with home country Japan, the countries visited and a bar showing the share of the world, links to Visited places and Travel stats, and the stamp collection by continent" width="540" height="1040" loading="lazy">
+                  <img src="assets/shot-passport.webp?v=2026-12-24" alt="My passport: the traveller's ID card with home country Japan, the countries visited and a bar showing the share of the world, links to Visited places and Travel stats, and the stamp collection by continent" width="540" height="1040" loading="lazy">
                   <span class="pnum p-countries" data-to="43" aria-hidden="true">43</span>
                   <span class="pbar" data-fill="18.2%" aria-hidden="true"><i></i></span>
                 </div></div>
@@ -271,7 +277,7 @@
             </div>
             <div class="feat-art phone-art">
               <figure class="phone">
-                <div class="screen"><div class="share-shot"><img src="assets/shot-share.jpg" alt="Share your passport: a passport card with the traveller's countries, share of the world, a world map and flags, and the card designs to choose from" width="540" height="1040" loading="lazy"><span class="sh-layer" aria-hidden="true"><span class="sh-press"></span><span class="sh-dim"></span><span class="sh-sheet"><b>Share to</b><span class="sh-apps"><span class="sh-app a1"><svg viewBox="0 0 48 48"><defs><linearGradient id="ig-g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".3" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#ig-g)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="24" cy="24" r="6.2" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="31.6" cy="16.4" r="1.9" fill="#fff"/></svg><i>Instagram</i></span><span class="sh-app a2"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#1877F2"/><path d="M26.6 48V30.4h5.6l.9-6.6h-6.5v-4.2c0-1.9.6-3.2 3.3-3.2h3.4v-5.9c-.6-.1-2.6-.3-4.9-.3-4.9 0-8.2 3-8.2 8.4v5.2h-5.5v6.6h5.5V48z" fill="#fff"/></svg><i>Facebook</i></span><span class="sh-app a3"><svg viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#111"/><text x="24" y="33.5" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="30" fill="#fff">@</text></svg><i>Threads</i></span><span class="sh-app a4"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#25D366"/><path d="M24 11.5a12.5 12.5 0 0 0-10.8 18.8L11.6 36.5l6.4-1.6A12.5 12.5 0 1 0 24 11.5z" fill="none" stroke="#fff" stroke-width="2.8" stroke-linejoin="round"/><path d="M19.4 18.6c.4-.9 1-.9 1.4-.9h.8c.3 0 .6.1.8.7l1 2.4c.1.3.1.6-.1.9l-.8 1c-.2.2-.2.5 0 .8a8.6 8.6 0 0 0 4 3.6c.3.1.6.1.8-.1l1.1-1.3c.2-.3.5-.3.8-.2l2.4 1.1c.4.2.6.3.6.6 0 .8-.3 2-1.5 2.6-1.1.6-2.6.5-4.7-.3a13 13 0 0 1-6.2-5.7c-1-1.7-1-3.6-.4-5.2z" fill="#fff"/></svg><i>WhatsApp</i></span></span></span><span class="sh-tap t1"></span><span class="sh-tap t2"></span></span></div></div>
+                <div class="screen"><div class="share-shot"><img src="assets/shot-share.webp" alt="Share your passport: a passport card with the traveller's countries, share of the world, a world map and flags, and the card designs to choose from" width="540" height="1040" loading="lazy"><span class="sh-layer" aria-hidden="true"><span class="sh-press"></span><span class="sh-dim"></span><span class="sh-sheet"><b>Share to</b><span class="sh-apps"><span class="sh-app a1"><svg viewBox="0 0 48 48"><defs><linearGradient id="ig-g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".3" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#ig-g)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="24" cy="24" r="6.2" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="31.6" cy="16.4" r="1.9" fill="#fff"/></svg><i>Instagram</i></span><span class="sh-app a2"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#1877F2"/><path d="M26.6 48V30.4h5.6l.9-6.6h-6.5v-4.2c0-1.9.6-3.2 3.3-3.2h3.4v-5.9c-.6-.1-2.6-.3-4.9-.3-4.9 0-8.2 3-8.2 8.4v5.2h-5.5v6.6h5.5V48z" fill="#fff"/></svg><i>Facebook</i></span><span class="sh-app a3"><svg viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#111"/><text x="24" y="33.5" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="30" fill="#fff">@</text></svg><i>Threads</i></span><span class="sh-app a4"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#25D366"/><path d="M24 11.5a12.5 12.5 0 0 0-10.8 18.8L11.6 36.5l6.4-1.6A12.5 12.5 0 1 0 24 11.5z" fill="none" stroke="#fff" stroke-width="2.8" stroke-linejoin="round"/><path d="M19.4 18.6c.4-.9 1-.9 1.4-.9h.8c.3 0 .6.1.8.7l1 2.4c.1.3.1.6-.1.9l-.8 1c-.2.2-.2.5 0 .8a8.6 8.6 0 0 0 4 3.6c.3.1.6.1.8-.1l1.1-1.3c.2-.3.5-.3.8-.2l2.4 1.1c.4.2.6.3.6.6 0 .8-.3 2-1.5 2.6-1.1.6-2.6.5-4.7-.3a13 13 0 0 1-6.2-5.7c-1-1.7-1-3.6-.4-5.2z" fill="#fff"/></svg><i>WhatsApp</i></span></span></span><span class="sh-tap t1"></span><span class="sh-tap t2"></span></span></div></div>
               </figure>
             </div>
           </article>
@@ -285,12 +291,11 @@
             </div>
             <div class="feat-art phone-art">
               <figure class="phone">
-                <div class="screen"><div class="stamps-shot"><img src="assets/shot-stamps.jpg" alt="The stamp collection: a colourful stamp with the year for each visited country, and dashed outlines for the ones still to collect" width="540" height="1040" loading="lazy"><div class="gs-layer" aria-hidden="true"><span class="gs" style="left:7.5%;top:14.33%;width:22.87%;height:14.09%"></span><span class="gs-ring" style="left:18.94%;top:21.38%"></span><span class="gs" style="left:38.43%;top:14.33%;width:22.87%;height:14.09%"></span><span class="gs-ring" style="left:49.87%;top:21.38%"></span><span class="gs" style="left:69.44%;top:14.42%;width:22.69%;height:13.94%"></span><span class="gs-ring" style="left:80.78%;top:21.39%"></span><span class="gs" style="left:7.13%;top:30.53%;width:23.89%;height:14.62%"></span><span class="gs-ring" style="left:19.07%;top:37.84%"></span><span class="gs" style="left:38.52%;top:30.53%;width:23.43%;height:14.62%"></span><span class="gs-ring" style="left:50.23%;top:37.84%"></span><span class="gs" style="left:69.44%;top:30.87%;width:22.69%;height:13.94%"></span><span class="gs-ring" style="left:80.78%;top:37.84%"></span><span class="gs" style="left:7.59%;top:47.26%;width:22.78%;height:14.04%"></span><span class="gs-ring" style="left:18.98%;top:54.28%"></span><span class="gs" style="left:38.43%;top:47.16%;width:23.06%;height:14.23%"></span><span class="gs-ring" style="left:49.96%;top:54.27%"></span><span class="gs" style="left:69.17%;top:47.16%;width:23.15%;height:14.23%"></span><span class="gs-ring" style="left:80.75%;top:54.27%"></span><span class="gs" style="left:7.78%;top:63.7%;width:22.78%;height:14.09%"></span><span class="gs-ring" style="left:19.17%;top:70.75%"></span></div></div></div>
+                <div class="screen"><div class="stamps-shot"><img src="assets/shot-stamps.webp?v=2026-12-25" alt="The stamp collection: a colourful stamp with the year for each visited country, and dashed outlines for the ones still to collect" width="540" height="1040" loading="lazy"><div class="gs-layer" aria-hidden="true"><span class="gs" style="left:7.5%;top:14.33%;width:22.87%;height:14.09%"></span><span class="gs-ring" style="left:18.94%;top:21.38%"></span><span class="gs" style="left:38.43%;top:14.33%;width:22.87%;height:14.09%"></span><span class="gs-ring" style="left:49.87%;top:21.38%"></span><span class="gs" style="left:69.44%;top:14.42%;width:22.69%;height:13.94%"></span><span class="gs-ring" style="left:80.78%;top:21.39%"></span><span class="gs" style="left:7.13%;top:30.53%;width:23.89%;height:14.62%"></span><span class="gs-ring" style="left:19.07%;top:37.84%"></span><span class="gs" style="left:38.52%;top:30.53%;width:23.43%;height:14.62%"></span><span class="gs-ring" style="left:50.23%;top:37.84%"></span><span class="gs" style="left:69.44%;top:30.87%;width:22.69%;height:13.94%"></span><span class="gs-ring" style="left:80.78%;top:37.84%"></span><span class="gs" style="left:7.59%;top:47.26%;width:22.78%;height:14.04%"></span><span class="gs-ring" style="left:18.98%;top:54.28%"></span><span class="gs" style="left:38.43%;top:47.16%;width:23.06%;height:14.23%"></span><span class="gs-ring" style="left:49.96%;top:54.27%"></span><span class="gs" style="left:69.17%;top:47.16%;width:23.15%;height:14.23%"></span><span class="gs-ring" style="left:80.75%;top:54.27%"></span><span class="gs" style="left:7.78%;top:63.7%;width:22.78%;height:14.09%"></span><span class="gs-ring" style="left:19.17%;top:70.75%"></span></div></div></div>
               </figure>
             </div>
           </article>
         </div>
-        <p class="more-link reveal"><a href="countries-visited-tracker">Learn more about tracking the countries you've visited</a></p>
       </div>
     </section>
 
@@ -311,62 +316,62 @@
         </ul>
         <div class="pro-strip drift-rows" aria-hidden="true">
           <div class="drift-track">
-            <img src="assets/stamp-gold-japan.png" alt="" width="248" height="295" loading="lazy">
-            <img src="assets/stamp-holo-thailand.png" alt="" width="252" height="299" loading="lazy">
-            <img src="assets/stamp-airmail-france.png" alt="" width="258" height="305" loading="lazy">
-            <img src="assets/stamp-gold-italy.png" alt="" width="246" height="295" loading="lazy">
-            <img src="assets/stamp-holo-vietnam.png" alt="" width="251" height="303" loading="lazy">
-            <img src="assets/stamp-airmail-spain.png" alt="" width="246" height="291" loading="lazy">
-            <img src="assets/stamp-gold-greece.png" alt="" width="258" height="306" loading="lazy">
-            <img src="assets/stamp-holo-south-korea.png" alt="" width="250" height="303" loading="lazy">
-            <img src="assets/stamp-airmail-cambodia.png" alt="" width="254" height="301" loading="lazy">
-            <img src="assets/stamp-gold-japan.png" alt="" width="248" height="295" loading="lazy">
-            <img src="assets/stamp-holo-thailand.png" alt="" width="252" height="299" loading="lazy">
-            <img src="assets/stamp-airmail-france.png" alt="" width="258" height="305" loading="lazy">
-            <img src="assets/stamp-gold-italy.png" alt="" width="246" height="295" loading="lazy">
-            <img src="assets/stamp-holo-vietnam.png" alt="" width="251" height="303" loading="lazy">
-            <img src="assets/stamp-airmail-spain.png" alt="" width="246" height="291" loading="lazy">
-            <img src="assets/stamp-gold-greece.png" alt="" width="258" height="306" loading="lazy">
-            <img src="assets/stamp-holo-south-korea.png" alt="" width="250" height="303" loading="lazy">
-            <img src="assets/stamp-airmail-cambodia.png" alt="" width="254" height="301" loading="lazy">
-            <img src="assets/stamp-gold-japan.png" alt="" width="248" height="295" loading="lazy">
-            <img src="assets/stamp-holo-thailand.png" alt="" width="252" height="299" loading="lazy">
-            <img src="assets/stamp-airmail-france.png" alt="" width="258" height="305" loading="lazy">
-            <img src="assets/stamp-gold-italy.png" alt="" width="246" height="295" loading="lazy">
-            <img src="assets/stamp-holo-vietnam.png" alt="" width="251" height="303" loading="lazy">
-            <img src="assets/stamp-airmail-spain.png" alt="" width="246" height="291" loading="lazy">
-            <img src="assets/stamp-gold-greece.png" alt="" width="258" height="306" loading="lazy">
-            <img src="assets/stamp-holo-south-korea.png" alt="" width="250" height="303" loading="lazy">
-            <img src="assets/stamp-airmail-cambodia.png" alt="" width="254" height="301" loading="lazy">
+            <img src="assets/stamp-gold-japan.webp" alt="" width="248" height="295" loading="lazy">
+            <img src="assets/stamp-holo-thailand.webp" alt="" width="252" height="299" loading="lazy">
+            <img src="assets/stamp-airmail-france.webp" alt="" width="258" height="305" loading="lazy">
+            <img src="assets/stamp-gold-italy.webp" alt="" width="246" height="295" loading="lazy">
+            <img src="assets/stamp-holo-vietnam.webp" alt="" width="251" height="303" loading="lazy">
+            <img src="assets/stamp-airmail-spain.webp" alt="" width="246" height="291" loading="lazy">
+            <img src="assets/stamp-gold-greece.webp" alt="" width="258" height="306" loading="lazy">
+            <img src="assets/stamp-holo-south-korea.webp" alt="" width="250" height="303" loading="lazy">
+            <img src="assets/stamp-airmail-cambodia.webp" alt="" width="254" height="301" loading="lazy">
+            <img src="assets/stamp-gold-japan.webp" alt="" width="248" height="295" loading="lazy">
+            <img src="assets/stamp-holo-thailand.webp" alt="" width="252" height="299" loading="lazy">
+            <img src="assets/stamp-airmail-france.webp" alt="" width="258" height="305" loading="lazy">
+            <img src="assets/stamp-gold-italy.webp" alt="" width="246" height="295" loading="lazy">
+            <img src="assets/stamp-holo-vietnam.webp" alt="" width="251" height="303" loading="lazy">
+            <img src="assets/stamp-airmail-spain.webp" alt="" width="246" height="291" loading="lazy">
+            <img src="assets/stamp-gold-greece.webp" alt="" width="258" height="306" loading="lazy">
+            <img src="assets/stamp-holo-south-korea.webp" alt="" width="250" height="303" loading="lazy">
+            <img src="assets/stamp-airmail-cambodia.webp" alt="" width="254" height="301" loading="lazy">
+            <img src="assets/stamp-gold-japan.webp" alt="" width="248" height="295" loading="lazy">
+            <img src="assets/stamp-holo-thailand.webp" alt="" width="252" height="299" loading="lazy">
+            <img src="assets/stamp-airmail-france.webp" alt="" width="258" height="305" loading="lazy">
+            <img src="assets/stamp-gold-italy.webp" alt="" width="246" height="295" loading="lazy">
+            <img src="assets/stamp-holo-vietnam.webp" alt="" width="251" height="303" loading="lazy">
+            <img src="assets/stamp-airmail-spain.webp" alt="" width="246" height="291" loading="lazy">
+            <img src="assets/stamp-gold-greece.webp" alt="" width="258" height="306" loading="lazy">
+            <img src="assets/stamp-holo-south-korea.webp" alt="" width="250" height="303" loading="lazy">
+            <img src="assets/stamp-airmail-cambodia.webp" alt="" width="254" height="301" loading="lazy">
           </div>
           <div class="drift-track back">
-            <img src="assets/stamp-holo-nepal.png" alt="" width="254" height="304" loading="lazy">
-            <img src="assets/stamp-airmail-indonesia.png" alt="" width="249" height="300" loading="lazy">
-            <img src="assets/stamp-gold-canada.png" alt="" width="259" height="306" loading="lazy">
-            <img src="assets/stamp-holo-turkey.png" alt="" width="255" height="307" loading="lazy">
-            <img src="assets/stamp-airmail-portugal.png" alt="" width="249" height="302" loading="lazy">
-            <img src="assets/stamp-gold-brazil.png" alt="" width="248" height="296" loading="lazy">
-            <img src="assets/stamp-holo-india.png" alt="" width="251" height="299" loading="lazy">
-            <img src="assets/stamp-airmail-germany.png" alt="" width="249" height="295" loading="lazy">
-            <img src="assets/stamp-gold-egypt.png" alt="" width="246" height="291" loading="lazy">
-            <img src="assets/stamp-holo-nepal.png" alt="" width="254" height="304" loading="lazy">
-            <img src="assets/stamp-airmail-indonesia.png" alt="" width="249" height="300" loading="lazy">
-            <img src="assets/stamp-gold-canada.png" alt="" width="259" height="306" loading="lazy">
-            <img src="assets/stamp-holo-turkey.png" alt="" width="255" height="307" loading="lazy">
-            <img src="assets/stamp-airmail-portugal.png" alt="" width="249" height="302" loading="lazy">
-            <img src="assets/stamp-gold-brazil.png" alt="" width="248" height="296" loading="lazy">
-            <img src="assets/stamp-holo-india.png" alt="" width="251" height="299" loading="lazy">
-            <img src="assets/stamp-airmail-germany.png" alt="" width="249" height="295" loading="lazy">
-            <img src="assets/stamp-gold-egypt.png" alt="" width="246" height="291" loading="lazy">
-            <img src="assets/stamp-holo-nepal.png" alt="" width="254" height="304" loading="lazy">
-            <img src="assets/stamp-airmail-indonesia.png" alt="" width="249" height="300" loading="lazy">
-            <img src="assets/stamp-gold-canada.png" alt="" width="259" height="306" loading="lazy">
-            <img src="assets/stamp-holo-turkey.png" alt="" width="255" height="307" loading="lazy">
-            <img src="assets/stamp-airmail-portugal.png" alt="" width="249" height="302" loading="lazy">
-            <img src="assets/stamp-gold-brazil.png" alt="" width="248" height="296" loading="lazy">
-            <img src="assets/stamp-holo-india.png" alt="" width="251" height="299" loading="lazy">
-            <img src="assets/stamp-airmail-germany.png" alt="" width="249" height="295" loading="lazy">
-            <img src="assets/stamp-gold-egypt.png" alt="" width="246" height="291" loading="lazy">
+            <img src="assets/stamp-holo-nepal.webp" alt="" width="254" height="304" loading="lazy">
+            <img src="assets/stamp-airmail-indonesia.webp" alt="" width="249" height="300" loading="lazy">
+            <img src="assets/stamp-gold-canada.webp" alt="" width="259" height="306" loading="lazy">
+            <img src="assets/stamp-holo-turkey.webp" alt="" width="255" height="307" loading="lazy">
+            <img src="assets/stamp-airmail-portugal.webp" alt="" width="249" height="302" loading="lazy">
+            <img src="assets/stamp-gold-brazil.webp" alt="" width="248" height="296" loading="lazy">
+            <img src="assets/stamp-holo-india.webp" alt="" width="251" height="299" loading="lazy">
+            <img src="assets/stamp-airmail-germany.webp" alt="" width="249" height="295" loading="lazy">
+            <img src="assets/stamp-gold-egypt.webp" alt="" width="246" height="291" loading="lazy">
+            <img src="assets/stamp-holo-nepal.webp" alt="" width="254" height="304" loading="lazy">
+            <img src="assets/stamp-airmail-indonesia.webp" alt="" width="249" height="300" loading="lazy">
+            <img src="assets/stamp-gold-canada.webp" alt="" width="259" height="306" loading="lazy">
+            <img src="assets/stamp-holo-turkey.webp" alt="" width="255" height="307" loading="lazy">
+            <img src="assets/stamp-airmail-portugal.webp" alt="" width="249" height="302" loading="lazy">
+            <img src="assets/stamp-gold-brazil.webp" alt="" width="248" height="296" loading="lazy">
+            <img src="assets/stamp-holo-india.webp" alt="" width="251" height="299" loading="lazy">
+            <img src="assets/stamp-airmail-germany.webp" alt="" width="249" height="295" loading="lazy">
+            <img src="assets/stamp-gold-egypt.webp" alt="" width="246" height="291" loading="lazy">
+            <img src="assets/stamp-holo-nepal.webp" alt="" width="254" height="304" loading="lazy">
+            <img src="assets/stamp-airmail-indonesia.webp" alt="" width="249" height="300" loading="lazy">
+            <img src="assets/stamp-gold-canada.webp" alt="" width="259" height="306" loading="lazy">
+            <img src="assets/stamp-holo-turkey.webp" alt="" width="255" height="307" loading="lazy">
+            <img src="assets/stamp-airmail-portugal.webp" alt="" width="249" height="302" loading="lazy">
+            <img src="assets/stamp-gold-brazil.webp" alt="" width="248" height="296" loading="lazy">
+            <img src="assets/stamp-holo-india.webp" alt="" width="251" height="299" loading="lazy">
+            <img src="assets/stamp-airmail-germany.webp" alt="" width="249" height="295" loading="lazy">
+            <img src="assets/stamp-gold-egypt.webp" alt="" width="246" height="291" loading="lazy">
           </div>
         </div>
       </div>
@@ -379,7 +384,7 @@
           <svg class="waves a" viewBox="0 0 260 60" aria-hidden="true"><path d="M0 10q16-12 32 0t32 0 32 0 32 0 32 0 32 0 32 0 32 0M0 30q16-12 32 0t32 0 32 0 32 0 32 0 32 0 32 0 32 0M0 50q16-12 32 0t32 0 32 0 32 0 32 0 32 0 32 0 32 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
           <svg class="waves b" viewBox="0 0 260 60" aria-hidden="true"><path d="M0 10q16-12 32 0t32 0 32 0 32 0 32 0 32 0 32 0 32 0M0 30q16-12 32 0t32 0 32 0 32 0 32 0 32 0 32 0 32 0M0 50q16-12 32 0t32 0 32 0 32 0 32 0 32 0 32 0 32 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
           <h2>Your travels deserve to be <span class="wavy light">remembered</span>.</h2>
-          <p>Download Wanderstamp and turn every trip into a memory you can see, share and keep.</p>
+          <p>Turn every trip into a memory you can see, share and keep.</p>
           <!-- STORE BUTTONS: see the note in the hero. -->
           <div class="cta center-cta">
           <a class="play-soon" href="https://play.google.com/store/apps/details?id=app.wanderstamp.android&amp;referrer=utm_source%3Dwebsite" target="_blank" rel="noopener" aria-label="Get it on Google Play">
@@ -449,18 +454,41 @@
     </section>
   </main>
 
-  <footer>
+  <footer class="site-foot">
     <div class="wrap">
-      <span>© 2026 Wanderstamp. All rights reserved.</span>
-      <nav aria-label="Footer">
-        <a href="guides/">Travel guides</a>
-        <a href="faq">FAQ</a>
-        <a href="privacy.html">Privacy policy</a>
-        <a href="terms.html">Terms</a>
-        <a href="mailto:dndtech.biz@gmail.com?subject=Wanderstamp">Contact</a>
-      </nav>
+      <div class="foot-groups">
+        <nav class="foot-group" aria-labelledby="foot-app">
+          <p class="foot-h" id="foot-app">App</p>
+          <ul>
+            <li><a href="#how">Features</a></li>
+            <li><a href="#pro">Pro</a></li>
+            <li><a href="guides/">Blog</a></li>
+          </ul>
+        </nav>
+        <nav class="foot-group" aria-labelledby="foot-track">
+          <p class="foot-h" id="foot-track">Track your travels</p>
+          <ul>
+            <li><a href="countries-visited-tracker">Track countries visited</a></li>
+            <li><a href="countries-visited-map">Countries visited map</a></li>
+            <li><a href="digital-scratch-map">Digital scratch map</a></li>
+            <li><a href="best-apps-to-track-countries-visited">Best apps to track countries</a></li>
+            <li><a href="guides/how-to-keep-track-of-countries-visited">How to keep track of countries</a></li>
+          </ul>
+        </nav>
+        <nav class="foot-group" aria-labelledby="foot-help">
+          <p class="foot-h" id="foot-help">Help &amp; Support</p>
+          <ul>
+            <li><a href="faq">FAQ</a></li>
+            <li><a href="privacy.html">Privacy policy</a></li>
+            <li><a href="terms.html">Terms</a></li>
+            <li><a href="mailto:dndtech.biz@gmail.com?subject=Wanderstamp">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="foot-base">
+        <span>© 2026 Wanderstamp</span>
       <!-- SOCIAL LINKS: the brands' own glyphs (from Simple Icons, CC0), one colour, inline so the
-           site loads nothing from other servers. Keep the four pages' footers the same. -->
+           site loads nothing from other servers. -->
       <nav class="social" aria-label="Wanderstamp on social media">
         <a href="https://www.instagram.com/wanderstamp.app/" target="_blank" rel="noopener" aria-label="Wanderstamp on Instagram" title="Instagram">
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>
@@ -481,15 +509,12 @@
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg>
         </a>
       </nav>
+      </div>
     </div>
   </footer>
 
   <script>
-    // Header: a hairline once the page scrolls.
-    const head = document.querySelector('.site-head');
-    const onScroll = () => head.classList.toggle('scrolled', window.scrollY > 8);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
+    // The header's hairline once the page scrolls: assets/js/menu.js.
 
     // The share phone plays its loop (tap Share, the share sheet pops up) only while on screen.
     const shareShot = document.querySelector('.share-shot');
@@ -554,5 +579,6 @@
   <script src="assets/js/stamp-fill.js?v=2026-11-27" defer></script>
   <!-- Cloudflare Web Analytics: cookie-free visit counts (see privacy.html#website) -->
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "97a57432d926497fa99a7f23f5594fce"}'></script>
+  <script src="assets/js/menu.js?v=2026-12-25" defer></script>
 </body>
 </html>
