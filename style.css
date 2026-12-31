@@ -337,17 +337,17 @@ a.play-soon:focus-visible { outline: 3px solid var(--teal, #4FA9B0); outline-off
   position: absolute; background: #fff; line-height: 1; white-space: nowrap;
   padding: 0 0.6cqw 0.2cqw 0; font-family: var(--title); font-weight: 800; font-size: 6.32cqw;
 }
-/* The 1.1.0 passport card shows only the country count ("43/236": the overlay covers the 43) and
-   the bar; cities, regions and continents moved to Travel stats. */
-.p-countries { right: 21.26%; top: 21.13%; font-size: 12.22cqw; color: var(--sunset); min-width: 15.3cqw; text-align: right; padding: 0 0 0.2cqw 1cqw; }
+/* The 1.2.0 passport card: its country count and the coloured part of its bar are taken out of the
+   picture, so these two are the only ones and need no background of their own. */
+.p-countries { left: 8.7%; top: 23.95%; padding: 0; background: none; font-family: 'Nunito', sans-serif; font-size: 8.43cqw; color: #2F3B55; }
 .pbar {
-  position: absolute; left: 10%; top: 32.31%; width: 80%; height: 1.154%;
-  border-radius: 999px; background: var(--sand); overflow: hidden;
+  position: absolute; left: 8.7%; top: 30.1%; width: 82.6%; height: 1.06%;
+  border-radius: 999px; overflow: hidden;
 }
-.pbar i { display: block; height: 100%; width: 18.2%; border-radius: 999px; background: var(--sunset); }
+.pbar i { display: block; height: 100%; width: 19.2%; border-radius: 999px; background: linear-gradient(90deg, #F7AA4F, #F26B3A 55%, #EC6A86); }
 
 /* The share phone: a loop like a screen recording. Share is tapped (the button sits at
-   4.6% / 91.3% of the screenshot, 75% x 6.8% of it), the screen dims and a share sheet slides up,
+   3.9% / 92% of the screenshot, 77.7% x 6.3% of it), the screen dims and a share sheet slides up,
    the app icons pop in one by one, Instagram is tapped, then it all slides away and starts over.
    It runs only while the panel is on screen (.play, set by the script in index.html). */
 /* Not clipped here, so the dimming also covers the phone's status bar above the screenshot; the
@@ -355,11 +355,11 @@ a.play-soon:focus-visible { outline: 3px solid var(--teal, #4FA9B0); outline-off
 .share-shot { position: relative; container-type: inline-size; }
 .share-shot > img { display: block; }
 .sh-layer > * { position: absolute; pointer-events: none; }
-.sh-press { left: 4.6%; top: 91.3%; width: 75%; height: 6.8%; border-radius: 999px; background: rgba(20, 60, 64, 0.22); opacity: 0; }
-/* The dimming is a see-through window over the share card (16.67% / 8.08% of the screenshot,
-   66.67% x 61.44% of it) with a huge shadow around it, so everything but the card greys out. */
+.sh-press { left: 3.9%; top: 92%; width: 77.7%; height: 6.3%; border-radius: 999px; background: rgba(20, 60, 64, 0.22); opacity: 0; }
+/* The dimming is a see-through window over the share card (4.4% / 23.2% of the screenshot,
+   91.3% x 59.2% of it) with a huge shadow around it, so everything but the card greys out. */
 .sh-dim {
-  left: 16.67%; top: 8.08%; width: 66.67%; height: 61.44%; border-radius: 3.3cqw;
+  left: 4.4%; top: 23.2%; width: 91.3%; height: 59.2%; border-radius: 3.3cqw;
   box-shadow: 0 0 0 400cqw rgba(46, 43, 41, 0.38); opacity: 0;
 }
 .sh-sheet {
@@ -376,7 +376,7 @@ a.play-soon:focus-visible { outline: 3px solid var(--teal, #4FA9B0); outline-off
   width: 13cqw; height: 13cqw; margin: -6.5cqw 0 0 -6.5cqw; border-radius: 50%; z-index: 3;
   background: rgba(255, 255, 255, 0.45); border: 0.6cqw solid #fff; box-shadow: 0 0 0 0.4cqw rgba(46, 43, 41, 0.18); opacity: 0;
 }
-.sh-tap.t1 { left: 42%; top: 94.7%; }
+.sh-tap.t1 { left: 42%; top: 95.1%; }
 .sh-tap.t2 { left: 15%; top: auto; bottom: 19.5cqw; margin: 0 0 -6.5cqw -6.5cqw; background: rgba(46, 43, 41, 0.12); border-color: rgba(46, 43, 41, 0.35); box-shadow: none; }
 .share-shot.play .sh-press { animation: sh-press 7s infinite; }
 .share-shot.play .sh-dim { animation: sh-dim 7s infinite; }
